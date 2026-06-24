@@ -1,103 +1,65 @@
-import Image from "next/image";
+import { ArrowRight, BookOpen, ShieldCheck, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+const highlights = [
+  {
+    title: "Reservas inteligentes",
+    description:
+      "Gestiona disponibilidad, historial y cancelaciones desde una experiencia clara.",
+    icon: BookOpen,
+  },
+  {
+    title: "Roles seguros",
+    description:
+      "Base preparada para permisos diferenciados entre administradores y usuarios.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Diseño profesional",
+    description:
+      "Arquitectura moderna, componentes reutilizables y una UI lista para escalar.",
+    icon: Sparkles,
+  },
+];
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <main className="bg-background text-foreground min-h-screen">
+      <section className="mx-auto flex min-h-screen w-full max-w-6xl flex-col items-center justify-center px-6 py-20 text-center">
+        <div className="bg-muted/40 text-muted-foreground mb-6 rounded-full border px-4 py-2 text-sm shadow-sm">
+          Plataforma SaaS para reservas bibliotecarias
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        <h1 className="max-w-4xl text-5xl font-semibold tracking-tight text-balance sm:text-7xl">
+          BookReserve
+        </h1>
+        <p className="text-muted-foreground mt-6 max-w-2xl text-lg leading-8">
+          Una aplicación moderna para descubrir, reservar y administrar libros
+          con Supabase, Next.js y una experiencia de usuario de nivel portfolio.
+        </p>
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <Button size="lg">
+            Comenzar configuración
+            <ArrowRight className="size-4" />
+          </Button>
+          <Button size="lg" variant="outline">
+            Ver arquitectura
+          </Button>
+        </div>
+        <div className="mt-16 grid w-full gap-4 md:grid-cols-3">
+          {highlights.map((item) => (
+            <article
+              key={item.title}
+              className="bg-card rounded-2xl border p-6 text-left shadow-sm"
+            >
+              <item.icon className="text-primary mb-5 size-6" />
+              <h2 className="font-medium">{item.title}</h2>
+              <p className="text-muted-foreground mt-2 text-sm leading-6">
+                {item.description}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }
